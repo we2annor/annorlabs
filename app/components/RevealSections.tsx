@@ -1,6 +1,7 @@
 import "./RevealSections.css";
 import { useId, useState } from "react";
 import type { Section } from "~/content";
+import { Btn } from "~/components/Btn";
 
 /**
  * Progressive-disclosure sections.
@@ -30,15 +31,10 @@ export function RevealSections({ sections }: { sections: Section[] }) {
 
   return (
     <>
-      <div>
-        <button
-          type='button'
-          className='reveal-all'
-          aria-pressed={allOpen}
-          onClick={toggleAll}
-        >
-          <span>{allOpen ? "Collapse all" : "Reveal everything"}</span>
-        </button>
+      <div className='reveal-all-wrap'>
+        <Btn variant='ghost' aria-pressed={allOpen} onClick={toggleAll}>
+          {allOpen ? "Collapse all" : "Reveal everything"}
+        </Btn>
       </div>
 
       <div id='sections'>

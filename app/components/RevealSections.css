@@ -1,24 +1,7 @@
-.reveal-all {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
+/* The "Reveal everything" toggle uses <Btn variant="ghost">.
+   Add margin contextually via the wrapping div. */
+.reveal-all-wrap {
   margin: var(--space-5) 0 var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  font-family: var(--mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: none;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s;
-}
-
-.reveal-all:hover {
-  background: var(--accent-quiet);
-  border-color: var(--accent);
 }
 
 .section {
@@ -78,7 +61,7 @@
   transition: grid-template-rows 0.32s cubic-bezier(0.2, 0, 0, 1);
 }
 
-.section-body > .inner {
+.section-body>.inner {
   overflow: hidden;
   opacity: 0;
   transform: translateY(12px);
@@ -89,7 +72,7 @@
   grid-template-rows: 1fr;
 }
 
-.section[data-open="true"] .section-body > .inner {
+.section[data-open="true"] .section-body>.inner {
   opacity: 1;
   transform: none;
 }
@@ -109,7 +92,7 @@
     grid-template-rows: 1fr !important;
   }
 
-  .section-body > .inner {
+  .section-body>.inner {
     opacity: 1 !important;
     transform: none !important;
   }

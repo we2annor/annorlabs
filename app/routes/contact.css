@@ -84,23 +84,9 @@ form.contact textarea:focus {
   border-color: var(--accent);
 }
 
-form.contact button {
+/* Submit button uses <Btn type="submit"> — styles live in Btn.css */
+form.contact .btn {
   align-self: flex-start;
-  font-family: var(--mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--paper);
-  background: var(--accent);
-  border: 0;
-  border-radius: 4px;
-  padding: var(--space-3) var(--space-5);
-  cursor: pointer;
-  transition: background 0.12s;
-}
-
-form.contact button:hover {
-  background: var(--accent-dark);
 }
 
 .field-error {
@@ -114,7 +100,8 @@ form.contact button:hover {
   font-size: var(--step-1);
   color: #2c5f4a;
   margin-top: var(--space-5);
-  outline: none; /* focus is programmatic only */
+  outline: none;
+  /* focus is programmatic only */
 }
 
 .channels-heading {

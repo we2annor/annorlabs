@@ -1,8 +1,8 @@
 import "./home.css";
 import type { Route } from "./+types/home";
-import { Link } from "react-router";
 import { ProofPoints } from "~/components/ProofPoints";
 import { RevealSections } from "~/components/RevealSections";
+import { Btn } from "~/components/Btn";
 import { home } from "~/content";
 
 export function meta(_: Route.MetaArgs) {
@@ -42,7 +42,7 @@ export default function Home() {
       {home.cta ? (
         <div className='cta'>
           <p>{home.cta.text}</p>
-          <Link to={home.cta.href}>Let&rsquo;s talk &rarr;</Link>
+          <Btn href={home.cta.href}>Let&rsquo;s talk</Btn>
         </div>
       ) : null}
     </>

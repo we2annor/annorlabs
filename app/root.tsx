@@ -1,4 +1,12 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useLocation,
+} from "react-router";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import type { Route } from "./+types/root";
 import { SiteNav } from "./components/SiteNav";
@@ -46,5 +54,32 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  const location = useLocation();
+  const reduce = useReducedMotion();
+
+  const variants = {
+    initial: { opacity: 0, y: reduce ? 0 : 14 },
+    animate: { opacity: 1, y: 0 },
+    exit: { opacity: 0, y: reduce ? 0 : -8 },
+  };
+
+  const transition = {
+    duration: reduce ? 0 : 0.28,
+    ease: [0.2, 0, 0, 1] as const,
+  };
+
+  return (
+    <AnimatePresence mode='wait' initial={false}>
+      <motion.div
+        key={location.pathname}
+        variants={variants}
+        initial='initial'
+        animate='animate'
+        exit='exit'
+        transition={transition}
+      >
+        <Outlet />
+      </motion.div>
+    </AnimatePresence>
+  );
 }

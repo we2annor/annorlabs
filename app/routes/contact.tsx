@@ -2,6 +2,7 @@ import "./contact.css";
 import type { Route } from "./+types/contact";
 import { useEffect, useRef, useState } from "react";
 import { Form, useNavigation } from "react-router";
+import { Btn } from "~/components/Btn";
 import { contact, contactForm, contactLinks, location } from "~/content";
 import { PageHero } from "~/components/PageHero";
 
@@ -142,9 +143,9 @@ export default function Contact({ actionData }: Route.ComponentProps) {
                 );
               })}
 
-              <button type='submit' disabled={submitting}>
+              <Btn type='submit' disabled={submitting}>
                 {submitting ? "Sending…" : contactForm.submitLabel}
-              </button>
+              </Btn>
             </Form>
           </div>
 

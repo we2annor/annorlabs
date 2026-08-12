@@ -1,9 +1,9 @@
 import "./about.css";
 import type { Route } from "./+types/about";
-import { Link } from "react-router";
 import { PageHero } from "~/components/PageHero";
 import { ProofRow } from "~/components/ProofRow";
 import { RevealSections } from "~/components/RevealSections";
+import { Btn } from "~/components/Btn";
 import { about } from "~/content";
 
 export function meta(_: Route.MetaArgs) {
@@ -26,7 +26,7 @@ export default function About() {
       {about.cta ? (
         <div className='cta'>
           <p>{about.cta.text}</p>
-          <Link to={about.cta.href}>Get in touch &rarr;</Link>
+          <Btn href={about.cta.href}>Get in touch</Btn>
         </div>
       ) : null}
     </>
