@@ -1,3 +1,4 @@
+import "./about.css";
 import type { Route } from "./+types/about";
 import { Link } from "react-router";
 import { PageHero } from "~/components/PageHero";

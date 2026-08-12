@@ -1,3 +1,5 @@
+import "./SiteFooter.css";
+
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (

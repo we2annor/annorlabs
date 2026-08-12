@@ -1,0 +1,41 @@
+.proof {
+  margin: var(--space-7) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.proof-item {
+  display: grid;
+  grid-template-columns: minmax(11rem, 16rem) 1fr;
+  gap: var(--space-5);
+  align-items: baseline;
+}
+
+.proof-item .label {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: var(--step-2);
+  letter-spacing: var(--display-tracking);
+  margin: 0;
+  text-align: right;
+  line-height: 1.1;
+}
+
+.proof-item .text {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+@media (max-width: 620px) {
+  .proof-item {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .proof-item .label {
+    text-align: left;
+  }
+}

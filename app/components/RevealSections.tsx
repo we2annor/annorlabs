@@ -1,3 +1,4 @@
+import "./RevealSections.css";
 import { useId, useState } from "react";
 import type { Section } from "~/content";
 

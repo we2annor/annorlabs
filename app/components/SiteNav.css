@@ -1,0 +1,128 @@
+.brand {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-5);
+  z-index: 60;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.topbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.topbar nav a:hover,
+.topbar nav a[aria-current="page"],
+.topbar nav a.is-active {
+  color: var(--accent);
+}
+
+.nav-toggle {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-5);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.nav-toggle-label {
+  position: relative;
+  display: inline-grid;
+}
+
+.nav-toggle-label > span {
+  grid-area: 1/1;
+}
+
+.menu-icon {
+  position: relative;
+  display: inline-block;
+  width: 22px;
+  height: 16px;
+}
+
+.menu-icon span {
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.25s ease;
+}
+
+.menu-icon span:nth-child(1) { top: 0; }
+.menu-icon span:nth-child(2) { top: 7px; }
+.menu-icon span:nth-child(3) { top: 14px; }
+
+.menu-icon[data-open="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-icon[data-open="true"] span:nth-child(2) { opacity: 0; }
+.menu-icon[data-open="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+}
+
+.nav-overlay-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.nav-close {
+  align-self: flex-end;
+}
+
+.nav-overlay nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.nav-overlay nav a {
+  font-family: var(--display);
+  font-size: var(--step-3);
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: var(--display-tracking);
+}
+
+.nav-overlay nav a.is-active,
+.nav-overlay nav a:hover {
+  color: var(--accent);
+}

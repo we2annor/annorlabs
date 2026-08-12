@@ -1,0 +1,147 @@
+.role {
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.role:first-of-type {
+  border-top: 0;
+}
+
+.role-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.role-head .company {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: var(--step-2);
+  letter-spacing: var(--display-tracking);
+  margin: 0;
+}
+
+.role-head .period {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+}
+
+.role .title-line {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin: var(--space-2) 0 0;
+}
+
+.role .context {
+  font-style: italic;
+  font-family: var(--display);
+  font-size: var(--step-1);
+  color: var(--ink);
+  max-width: var(--measure);
+  margin: var(--space-3) 0 0;
+}
+
+.role .body p {
+  color: var(--ink-muted);
+  max-width: var(--measure);
+  margin: var(--space-3) 0 0;
+}
+
+.hl-group {
+  margin-top: var(--space-5);
+}
+
+.hl-group .hl-heading {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin: 0 0 var(--space-3);
+  font-weight: 500;
+}
+
+.hl-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: var(--measure);
+}
+
+.hl-list li {
+  position: relative;
+  padding-left: var(--space-4);
+  color: var(--ink-muted);
+}
+
+.hl-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.brands {
+  margin-top: var(--space-5);
+}
+
+.brands .caption {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin: 0 0 var(--space-3);
+}
+
+.brand-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.brand-mark {
+  height: 40px;
+  min-width: 92px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  background: var(--paper);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.stack span {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  letter-spacing: 0.02em;
+}

@@ -1,0 +1,120 @@
+.reveal-all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.reveal-all:hover {
+  background: var(--accent-quiet);
+  border-color: var(--accent);
+}
+
+.section {
+  border-top: 1px solid var(--rule);
+}
+
+.section h2 {
+  margin: 0;
+}
+
+.section-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  transition: background 0.12s;
+}
+
+.section-btn:hover {
+  background: var(--accent-quiet);
+}
+
+.section-btn .num {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  min-width: 3.5em;
+}
+
+.section-btn .heading {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: var(--step-2);
+  letter-spacing: var(--display-tracking);
+  flex: 1;
+}
+
+.section-btn .chev {
+  color: var(--ink-muted);
+  transition: transform 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.section-btn[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+
+.section-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.section-body > .inner {
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.18s ease 0.32s, transform 0.18s ease 0.32s;
+}
+
+.section[data-open="true"] .section-body {
+  grid-template-rows: 1fr;
+}
+
+.section[data-open="true"] .section-body > .inner {
+  opacity: 1;
+  transform: none;
+}
+
+.section-body p {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-3);
+  color: var(--ink-muted);
+}
+
+.section-body .inner {
+  padding-bottom: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-body {
+    grid-template-rows: 1fr !important;
+  }
+
+  .section-body > .inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .section-btn .chev {
+    transform: rotate(180deg) !important;
+  }
+}

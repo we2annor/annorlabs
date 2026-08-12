@@ -1,3 +1,4 @@
+import "./home.css";
 import type { Route } from "./+types/home";
 import { Link } from "react-router";
 import { ProofPoints } from "~/components/ProofPoints";

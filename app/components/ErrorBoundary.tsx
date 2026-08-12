@@ -1,3 +1,4 @@
+import "./ErrorBoundary.css";
 import { isRouteErrorResponse } from "react-router";
 import type { Route } from "../+types/root";
 
