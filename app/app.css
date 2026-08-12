@@ -826,6 +826,14 @@ form.contact button:hover {
   color: #9a3b2e;
 }
 
+.form-success {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  color: #2c5f4a;
+  outline: none;
+  /* focus is programmatic only; no visible ring needed */
+}
+
 .channels {
   display: flex;
   gap: var(--space-4);

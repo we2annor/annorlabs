@@ -1,4 +1,5 @@
 import type { Route } from "./+types/contact";
+import { useEffect, useRef } from "react";
 import { Form, useNavigation } from "react-router";
 import { contact, contactForm, contactLinks, location } from "~/content";
 import { PageHero } from "~/components/PageHero";
@@ -44,6 +45,13 @@ export default function Contact({ actionData }: Route.ComponentProps) {
   const submitting = nav.state === "submitting";
 
   const ok = actionData?.ok;
+  const successRef = useRef<HTMLParagraphElement>(null);
+
+  // Move focus to the success message when the form is successfully submitted
+  // so screen reader and keyboard users receive the confirmation.
+  useEffect(() => {
+    if (ok) successRef.current?.focus();
+  }, [ok]);
   const errors = actionData && !actionData.ok ? actionData.errors : undefined;
   const values = actionData && !actionData.ok ? actionData.values : undefined;
 
@@ -69,7 +77,13 @@ export default function Contact({ actionData }: Route.ComponentProps) {
       </p>
 
       {ok ? (
-        <p role='status' aria-live='polite' style={{ color: "#2C5F4A" }}>
+        <p
+          ref={successRef}
+          role='status'
+          aria-live='polite'
+          tabIndex={-1}
+          className='form-success'
+        >
           {contactForm.successMessage}
         </p>
       ) : (
