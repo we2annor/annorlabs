@@ -11,7 +11,7 @@ export function meta(_: Route.MetaArgs) {
     {
       name: "description",
       content:
-        "About Ernes Annor - how I work, AI-assisted engineering, and where I'm heading.",
+        "About Ernest Annor - how I work, AI-assisted engineering, and where I'm heading.",
     },
   ];
 }
