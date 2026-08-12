@@ -103,8 +103,10 @@ export function SiteNav() {
                         setHoveredIndex(null);
                       }}
                     >
-                      <span className='nav-col-num'>{num}</span>
-                      <span className='nav-col-label'>{item.label}</span>
+                      <span className='nav-col-row'>
+                        <span className='nav-col-num'>{num}</span>
+                        <span className='nav-col-label'>{item.label}</span>
+                      </span>
                       <span className='nav-col-sub'>{item.sub}</span>
                     </NavLink>
                   </motion.div>
