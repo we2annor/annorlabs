@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import {
   Links,
   Meta,
@@ -57,6 +58,13 @@ export default function App() {
   const location = useLocation();
   const reduce = useReducedMotion();
 
+  // Skip the enter animation on the very first mount (SSR hydration).
+  // After that, every client-side navigation gets the full transition.
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+  }, []);
+
   const variants = {
     initial: { opacity: 0, y: reduce ? 0 : 14 },
     animate: { opacity: 1, y: 0 },
@@ -73,7 +81,7 @@ export default function App() {
       <motion.div
         key={location.pathname}
         variants={variants}
-        initial='initial'
+        initial={mounted.current ? "initial" : false}
         animate='animate'
         exit='exit'
         transition={transition}
