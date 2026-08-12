@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import {
   Links,
   Meta,
@@ -58,32 +58,37 @@ export default function App() {
   const location = useLocation();
   const reduce = useReducedMotion();
 
-  // Skip the enter animation on the very first mount (SSR hydration).
-  // After that, every client-side navigation gets the full transition.
-  const mounted = useRef(false);
+  // isClient flips to true after hydration. We use a useState (not ref)
+  // so that the component re-renders and swaps plain div → motion.div
+  // only on the client, after SSR HTML is already painted.
+  const [isClient, setIsClient] = useState(false);
   useEffect(() => {
-    mounted.current = true;
+    setIsClient(true);
   }, []);
-
-  const variants = {
-    initial: { opacity: 0, y: reduce ? 0 : 14 },
-    animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: reduce ? 0 : -8 },
-  };
 
   const transition = {
     duration: reduce ? 0 : 0.28,
     ease: [0.2, 0, 0, 1] as const,
   };
 
+  // On server + first hydration paint: plain div, no animation.
+  // Motion never touches opacity so there's nothing to flash.
+  if (!isClient) {
+    return (
+      <div key={location.pathname}>
+        <Outlet />
+      </div>
+    );
+  }
+
+  // After hydration: full animated transitions on every navigation.
   return (
     <AnimatePresence mode='wait' initial={false}>
       <motion.div
         key={location.pathname}
-        variants={variants}
-        initial={mounted.current ? "initial" : false}
-        animate='animate'
-        exit='exit'
+        initial={{ opacity: 0, y: reduce ? 0 : 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: reduce ? 0 : -8 }}
         transition={transition}
       >
         <Outlet />
