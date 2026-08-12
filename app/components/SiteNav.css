@@ -155,7 +155,7 @@
   font-size: var(--step-3);
   letter-spacing: 0.1em;
   color: var(--ink-muted);
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, font-weight 0.15s ease;
 }
 
 .nav-col-label {
@@ -165,7 +165,7 @@
   letter-spacing: var(--display-tracking);
   line-height: 1;
   text-transform: uppercase;
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, font-weight 0.15s ease;
 }
 
 /* ── Subtitle below ────────────────────────────────────── */
@@ -181,12 +181,13 @@
 /* ── Hover & active states ─────────────────────────────── */
 .nav-col-link:hover .nav-col-num,
 .nav-col-link.is-active .nav-col-num {
-  color: var(--accent);
+  color: #4a9eff;
 }
 
 .nav-col-link:hover .nav-col-label,
 .nav-col-link.is-active .nav-col-label {
-  color: var(--accent);
+  color: var(--ink);
+  font-weight: 900;
 }
 
 .nav-col-link:hover .nav-col-sub,
