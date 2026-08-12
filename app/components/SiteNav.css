@@ -116,12 +116,12 @@
 
 /* ── Individual column ─────────────────────────────────── */
 .nav-col {
-  border-right: 1px solid var(--rule);
+  border-right: 1px dashed var(--rule);
   transition: background 0.18s ease;
 }
 
 .nav-col:first-child {
-  border-left: 1px solid var(--rule);
+  border-left: 1px dashed var(--rule);
 }
 
 /* Dim non-hovered columns */
@@ -204,12 +204,12 @@
 
   .nav-col {
     border-right: 0;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px dashed var(--rule);
   }
 
   .nav-col:first-child {
     border-left: 0;
-    border-top: 1px solid var(--rule);
+    border-top: 1px dashed var(--rule);
   }
 
   .nav-col-link {
