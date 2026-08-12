@@ -1,7 +1,5 @@
-//import { setDefaultCACertificates } from "tls";
 import type { Page } from "./types";
 
-//setDefaultCACertificates;
 export const home: Page = {
   slug: "/",
   title: "Ernest Annor . Software Engineer",
