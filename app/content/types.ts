@@ -2,7 +2,6 @@ export type Section = {
   id: string;
   heading: string;
   body: string[];
-  revealLabel?: string;
   defaultOpen?: boolean;
 };
 
@@ -58,13 +57,6 @@ export type Project = {
   links?: { label: string; href: string }[];
 };
 
-export type Post = {
-  slug: string;
-  title: string;
-  summary: string;
-  publishedAt?: string;
-};
-
 export type ContactField = {
   name: string;
   label: string;
@@ -78,5 +70,4 @@ export type ContactForm = {
   submitLabel: string;
   bypassNote: string;
   successMessage: string;
-  errorMessage: string;
 };

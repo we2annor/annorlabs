@@ -50,8 +50,6 @@ export const contactForm: ContactForm = {
   ],
   submitLabel: "Send message",
   successMessage: "Thanks, that's come through. I'll get back to you shortly.",
-  errorMessage:
-    "Something went wrong sending that. Please email me directly instead.",
 };
 
 export const location = { base: "London", note: "Open to hybrid and remote" };
