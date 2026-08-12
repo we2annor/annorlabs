@@ -1,4 +1,4 @@
-import type { Route } from "../+types/root";
+import type { Route } from "./+types/home";
 import { Link } from "react-router";
 import { ProofPoints } from "~/components/ProofPoints";
 import { RevealSections } from "~/components/RevealSections";
