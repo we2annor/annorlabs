@@ -42,9 +42,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </a>
 
         <SiteNav />
-        <main id='main' className='band'>
-          <div className='inner'>{children}</div>
-        </main>
+        <main id='main'>{children}</main>
         <SiteFooter />
 
         <ScrollRestoration />
@@ -66,11 +64,6 @@ export default function App() {
     setIsClient(true);
   }, []);
 
-  const transition = {
-    duration: reduce ? 0 : 0.28,
-    ease: [0.2, 0, 0, 1] as const,
-  };
-
   // On server + first hydration paint: plain div, no animation.
   // Motion never touches opacity so there's nothing to flash.
   if (!isClient) {
@@ -81,15 +74,17 @@ export default function App() {
     );
   }
 
-  // After hydration: full animated transitions on every navigation.
+  // After hydration: cross-fade between pages (no y movement to avoid
+  // the opacity gap that mode="wait" + y offset creates).
   return (
-    <AnimatePresence mode='wait' initial={false}>
+    <AnimatePresence initial={false}>
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0, y: reduce ? 0 : 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: reduce ? 0 : -8 }}
-        transition={transition}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: reduce ? 0 : 0.22, ease: "easeInOut" }}
+        style={{ position: "relative" }}
       >
         <Outlet />
       </motion.div>
