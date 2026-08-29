@@ -1,10 +1,9 @@
 .project {
   padding: var(--space-6) 0;
-  border-top: 1px solid var(--rule);
 }
 
-.project:first-of-type {
-  border-top: 0;
+.project+.project {
+  border-top: 1px solid var(--rule);
 }
 
 .project-head {
