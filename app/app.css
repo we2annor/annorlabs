@@ -8,11 +8,13 @@
   /* colour */
   --ink: #1A1D24;
   --ink-muted: #565D68;
-  --paper: #FCFCFB;
+  --paper: #f4f4f4;
   --rule: #E4E5E2;
-  --accent: #2C4257;
-  --accent-dark: #213345;
+  --accent: #04b764;
+  --accent-dark: #011b36;
   --accent-quiet: #EBEEF1;
+  --base-gray: #00000d;
+  --base-font: #e2ebfc;
 
   /* families */
   --display: "Newsreader", Georgia, serif;
@@ -41,7 +43,7 @@
   --space-7: 5.625rem;
 
   --measure: 62ch;
-  --wrap: 760px;
+  --wrap: 1420px;
 }
 
 /* Apply optical-size axis to every display-font element in one place.
@@ -66,8 +68,8 @@
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--base-gray);
+  color: var(--base-font);
   font-family: var(--body);
   font-size: var(--step-0);
   line-height: 1.6;
@@ -119,9 +121,75 @@ a {
   position: relative;
 }
 
+.band-divider {
+  border-bottom: 1px dashed var(--rule);
+}
+
+.band-dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.band-media {
+  color: var(--paper);
+  /* text goes light over media */
+  min-height: 60vh;
+  display: grid;
+  align-items: center;
+}
+
+.band-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.band-bg img,
+.band-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* fill without distorting */
+  display: block;
+}
+
+.band-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    /* strong bottom fade — image clears by ~40%, solid dark by 100% */
+    linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.99) 5%,
+      rgba(20, 22, 28, 0) 24%,
+      rgba(20, 22, 28, 0) 62%,
+      rgba(0, 0, 0, 1) 92%),
+    /* subtle left vignette */
+    linear-gradient(to right,
+      rgba(20, 22, 28, 0.45) 0%,
+      rgba(20, 22, 28, 0) 28%);
+}
+
+.band-media .inner {
+  position: relative;
+  z-index: 1;
+  /* content above the background */
+}
+
 .inner {
   width: 100%;
   max-width: var(--wrap);
   margin-inline: auto;
-  padding-inline: var(--space-4);
+  padding-inline: var(--space-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-bg video {
+    display: none;
+  }
+
+  .band-bg {
+    background-size: cover;
+    background-position: center;
+  }
 }

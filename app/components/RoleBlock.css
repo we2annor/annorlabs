@@ -1,10 +1,9 @@
 .role {
   padding: var(--space-6) 0;
-  border-top: 1px solid var(--rule);
 }
 
-.role:first-of-type {
-  border-top: 0;
+.role+.role {
+  border-top: 1px solid var(--rule);
 }
 
 .role-head {
