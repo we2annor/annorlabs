@@ -42,9 +42,9 @@
   font-family: var(--display);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.75rem;
-  line-height: 1.4;
-  color: var(--ink);
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--paper);
   max-width: var(--measure);
   margin: var(--space-4) 0 0;
   padding-left: calc(72px + var(--space-4));
