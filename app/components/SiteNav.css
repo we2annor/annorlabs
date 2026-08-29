@@ -69,7 +69,7 @@
   left: 0;
   width: 22px;
   height: 2px;
-  background: var(--ink);
+  background: currentColor;
   transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.25s ease;
 }
 
@@ -102,7 +102,7 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: var(--paper);
+  background: #00000d;
   display: flex;
   flex-direction: column;
 }
@@ -186,7 +186,7 @@
 
 .nav-col-link:hover .nav-col-label,
 .nav-col-link.is-active .nav-col-label {
-  color: var(--ink);
+  color: var(--paper);
   font-weight: 900;
 }
 
