@@ -10,34 +10,41 @@ export function RoleBlock({ role }: { role: Role }) {
     <div className='band band-divider'>
       <div className='inner'>
         <div className='role'>
-          <div className='role-head'>
-            <h2 className='company'>{role.company}</h2>
-            {role.period ? <span className='period'>{role.period}</span> : null}
-          </div>
-          <p className='title-line'>{titleLine}</p>
-          <p className='context'>{role.context}</p>
-          {role.body ? (
-            <div className='body'>
-              {role.body.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-          ) : null}
-
-          {role.brands && role.brands.length ? (
-            <div className='brands'>
-              {role.brandsCaption ? (
-                <p className='caption'>{role.brandsCaption}</p>
+          {/* ── 2-col grid: meta left, narrative right ── */}
+          <div className='role-cols'>
+            <div className='role-meta'>
+              <h2 className='company'>{role.company}</h2>
+              {role.period ? (
+                <span className='period'>{role.period}</span>
               ) : null}
-              <div className='brand-marks'>
-                {role.brands.map((b) => (
-                  <div className='brand-mark' key={b.name}>
-                    {b.name}
+              <p className='title-line'>{titleLine}</p>
+              {role.brands && role.brands.length ? (
+                <div className='brands'>
+                  {role.brandsCaption ? (
+                    <p className='caption'>{role.brandsCaption}</p>
+                  ) : null}
+                  <div className='brand-marks'>
+                    {role.brands.map((b) => (
+                      <div className='brand-mark' key={b.name}>
+                        {b.name}
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </div>
+              ) : null}
             </div>
-          ) : null}
+
+            <div className='role-narrative'>
+              <p className='context'>{role.context}</p>
+              {role.body ? (
+                <div className='body'>
+                  {role.body.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </div>
           {/* {role.highlightGroups
         ? role.highlightGroups.map((g) => (
             <div className='hl-group' key={g.heading}>
