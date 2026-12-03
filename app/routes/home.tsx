@@ -1,10 +1,12 @@
 import "./home.css";
 import type { Route } from "./+types/home";
 import { ProofPoints } from "~/components/ProofPoints";
-import { RevealSections } from "~/components/RevealSections";
 import { Btn } from "~/components/Btn";
 import { home } from "~/content";
 import { Section } from "~/components/Section";
+import { motion, useReducedMotion } from "motion/react";
+
+const EASE = [0.2, 0, 0, 1] as const;
 
 export function meta(_: Route.MetaArgs) {
   return [
@@ -18,20 +20,17 @@ export function meta(_: Route.MetaArgs) {
 }
 
 export default function Home() {
+  const reduce = useReducedMotion();
   return (
     <>
-      <Section
-        divider
-        className='band-dark'
-        background={{
-          type: "image",
-          src: "/london_bridge.png",
-          alt: "London Bridge at night",
-          priority: true,
-        }}
-        pad='lg'
-      >
-        <section className='hero' aria-labelledby='home-headline'>
+      <Section divider pad='lg'>
+        <motion.section
+          className='hero'
+          aria-labelledby='home-headline'
+          initial={{ opacity: 0, y: reduce ? 0 : 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
+        >
           <div className='portrait-fallback' aria-hidden='true'>
             EA
           </div>
@@ -39,19 +38,34 @@ export default function Home() {
             <h1 id='home-headline'>{home.hero.tagline}</h1>
             <p className='subtitle'>{home.hero.subtitle}</p>
           </div>
-        </section>
-
-        <p className='lead-italic'>
+        </motion.section>
+        <motion.p
+          className='lead-italic'
+          initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: reduce ? 0 : 0.45,
+            ease: EASE,
+            delay: reduce ? 0 : 0.14,
+          }}
+        >
           Eight years turning hard requirements into products used by millions.
           Right now I&rsquo;m taking on select contract work and building a few
           things of my own.
-        </p>
+        </motion.p>
       </Section>
       <Section>
         {home.proofPoints ? <ProofPoints items={home.proofPoints} /> : null}
       </Section>
       <Section>
-        <RevealSections sections={home.sections} />
+        {home.sections.map((s) => (
+          <div className='home-section' key={s.id}>
+            <h2 className='home-section-heading'>{s.heading}</h2>
+            {s.body.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        ))}
       </Section>
 
       <Section>

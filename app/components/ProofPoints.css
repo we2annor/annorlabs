@@ -7,7 +7,7 @@
 
 .proof-item {
   padding: var(--space-5);
-  border: 1px dashed var(--rule);
+  border: 2px dashed var(--rule);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);

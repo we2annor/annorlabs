@@ -1,6 +1,7 @@
 .site-footer {
   width: 100%;
   display: flex;
+  background: #00000d;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;

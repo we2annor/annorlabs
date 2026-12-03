@@ -7,9 +7,10 @@
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   font-family: var(--mono);
-  font-size: var(--step--1);
+  font-size: var(--step-1);
   letter-spacing: 0.04em;
   color: var(--ink-muted);
+  max-width: var(--measure);
 }
 
 .proof-row strong {

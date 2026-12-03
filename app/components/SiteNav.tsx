@@ -3,14 +3,8 @@ import { useState } from "react";
 import { NavLink, Link } from "react-router";
 import { useModalOverlay } from "~/hooks/useModalOverlay";
 import { MenuIcon } from "./MenuIcon";
+import { NAV } from "../content/siteNav";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-
-const NAV = [
-  { label: "Work", sub: "What I do", to: "/work" },
-  { label: "About", sub: "How I think", to: "/about" },
-  { label: "Projects", sub: "Things I've built", to: "/projects" },
-  { label: "Contact", sub: "Get in touch", to: "/contact" },
-];
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);

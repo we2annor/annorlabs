@@ -1,7 +1,11 @@
 import "./RoleBlock.css";
 import type { Role } from "~/content";
+import { motion, useReducedMotion } from "motion/react";
+
+const EASE = [0.2, 0, 0, 1] as const;
 
 export function RoleBlock({ role }: { role: Role }) {
+  const reduce = useReducedMotion();
   const titleLine = role.workLevel
     ? `${role.title} . ${role.workLevel}`
     : role.title;
@@ -9,7 +13,13 @@ export function RoleBlock({ role }: { role: Role }) {
   return (
     <div className='band band-divider'>
       <div className='inner'>
-        <div className='role'>
+        <motion.div
+          className='role'
+          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
+        >
           {/* ── 2-col grid: meta left, narrative right ── */}
           <div className='role-cols'>
             <div className='role-meta'>
@@ -73,7 +83,7 @@ export function RoleBlock({ role }: { role: Role }) {
           ))}
         </div>
       ) : null} */}
-        </div>
+        </motion.div>
       </div>
     </div>
   );

@@ -2,9 +2,11 @@ import "./about.css";
 import type { Route } from "./+types/about";
 import { PageHero } from "~/components/PageHero";
 import { ProofRow } from "~/components/ProofRow";
-import { RevealSections } from "~/components/RevealSections";
 import { Btn } from "~/components/Btn";
 import { about } from "~/content";
+import { motion, useReducedMotion } from "motion/react";
+
+const EASE = [0.2, 0, 0, 1] as const;
 
 export function meta(_: Route.MetaArgs) {
   return [
@@ -18,15 +20,48 @@ export function meta(_: Route.MetaArgs) {
 }
 
 export default function About() {
+  const reduce = useReducedMotion();
   return (
     <>
       <PageHero hero={about.hero} />
-      {about.proofPoints ? <ProofRow items={about.proofPoints} /> : null}
-      <RevealSections sections={about.sections} />
+      {about.proofPoints ? (
+        <div className='band'>
+          <div className='inner'>
+            <ProofRow items={about.proofPoints} />
+          </div>
+        </div>
+      ) : null}
+
+      <div className='band'>
+        <div className='inner'>
+          {about.sections.map((s) => (
+            <motion.div
+              className='about-section'
+              key={s.id}
+              initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
+            >
+              <h2 className='about-heading'>{s.heading}</h2>
+              <div className='about-body'>
+                {s.body.map((p, j) => (
+                  <p key={j}>{p}</p>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
       {about.cta ? (
-        <div className='cta'>
-          <p>{about.cta.text}</p>
-          <Btn href={about.cta.href}>Get in touch</Btn>
+        <div className='band'>
+          <div className='inner'>
+            <div className='cta'>
+              <p>{about.cta.text}</p>
+              <Btn href={about.cta.href}>Get in touch</Btn>
+            </div>
+          </div>
         </div>
       ) : null}
     </>

@@ -5,16 +5,21 @@
    Tagline set in Newsreader italic.
    ============================================================ */
 :root {
-  /* colour */
-  --ink: #1A1D24;
-  --ink-muted: #565D68;
+  /* colour — dark background palette */
+  --ink: #f0f0ee;
+  /* primary text — near white        */
+  --ink-muted: #9a9fa8;
+  /* secondary text — mid grey        */
   --paper: #f4f4f4;
-  --rule: #E4E5E2;
+  /* brightest text / solid btn label */
+  --rule: #2e3038;
+  /* borders / dividers               */
   --accent: #04b764;
-  --accent-dark: #011b36;
-  --accent-quiet: #EBEEF1;
-  --base-gray: #00000d;
-  --base-font: #e2ebfc;
+  /* green accent                     */
+  --accent-dark: #039550;
+  /* accent hover                     */
+  --accent-quiet: #0d2419;
+  /* subtle accent tint on dark bg    */
 
   /* families */
   --display: "Newsreader", Georgia, serif;
@@ -68,8 +73,8 @@
 
 body {
   margin: 0;
-  background: var(--base-gray);
-  color: var(--base-font);
+  background: #00000d;
+  color: var(--ink);
   font-family: var(--body);
   font-size: var(--step-0);
   line-height: 1.5;
@@ -122,7 +127,11 @@ a {
 }
 
 .band-divider {
-  border-bottom: 1px dashed var(--rule);
+  border-bottom: 2px dashed var(--rule);
+}
+
+.band-media.band-divider {
+  border-bottom-color: rgba(0, 0, 13, 0.18);
 }
 
 .band-dark {
@@ -158,16 +167,16 @@ a {
   position: absolute;
   inset: 0;
   background:
-    /* strong bottom fade — image clears by ~40%, solid dark by 100% */
+    /* strong bottom fade — image clears by ~40%, solid bg by 100% */
     linear-gradient(to bottom,
-      rgba(0, 0, 0, 0.99) 5%,
-      rgba(20, 22, 28, 0) 24%,
-      rgba(20, 22, 28, 0) 62%,
-      rgba(0, 0, 0, 1) 92%),
+      rgba(0, 0, 13, 0.99) 5%,
+      rgba(0, 0, 13, 0) 24%,
+      rgba(0, 0, 13, 0) 62%,
+      rgba(0, 0, 13, 1) 92%),
     /* subtle left vignette */
     linear-gradient(to right,
-      rgba(20, 22, 28, 0.45) 0%,
-      rgba(20, 22, 28, 0) 28%);
+      rgba(0, 0, 13, 0.45) 0%,
+      rgba(0, 0, 13, 0) 28%);
 }
 
 .band-media .inner {
