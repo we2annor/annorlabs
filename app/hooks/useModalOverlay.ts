@@ -7,6 +7,7 @@ export function useModalOverlay(
 ) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -41,6 +42,9 @@ export function useModalOverlay(
   }, [isOpen, onClose]);
 
   useEffect(() => {
+    const wasOpen = wasOpenRef.current;
+    wasOpenRef.current = isOpen;
+
     if (isOpen) {
       if (initialFocusRef?.current) {
         initialFocusRef.current.focus();
@@ -51,7 +55,7 @@ export function useModalOverlay(
         );
         firstFocusable?.focus();
       }
-    } else {
+    } else if (wasOpen) {
       triggerRef.current?.focus();
     }
   }, [isOpen, initialFocusRef]);
