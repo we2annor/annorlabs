@@ -2,8 +2,15 @@ import "./contact.css";
 import type { Route } from "./+types/contact";
 import { useEffect, useRef, useState } from "react";
 import { Form, useNavigation } from "react-router";
+import { Resend } from "resend";
 import { Btn } from "~/components/Btn";
-import { contact, contactForm, contactLinks, location } from "~/content";
+import {
+  contact,
+  contactEmail,
+  contactForm,
+  contactLinks,
+  location,
+} from "~/content";
 import { PageHero } from "~/components/PageHero";
 
 export function meta(_: Route.MetaArgs) {
@@ -39,7 +46,34 @@ export async function action({ request }: Route.ActionArgs) {
     return { ok: false as const, errors, values: { name, email, message } };
   }
 
-  // TODO: deliver the message (email service or form backend).
+  const apiKey = process.env.RESEND_API_KEY;
+  const sendError = {
+    ok: false as const,
+    errors: {
+      form: "Sorry, your message couldn't be sent. Please try again or email me directly.",
+    } as Record<string, string>,
+    values: { name, email, message },
+  };
+
+  if (!apiKey) {
+    console.error("Contact form: RESEND_API_KEY is not set.");
+    return sendError;
+  }
+
+  const { error } = await new Resend(apiKey).emails.send({
+    from:
+      process.env.CONTACT_FROM_EMAIL ??
+      "annorlabs.com <website@annorlabs.com>",
+    to: process.env.CONTACT_TO_EMAIL ?? contactEmail,
+    replyTo: email,
+    subject: `New message from ${name}`,
+    text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+  });
+
+  if (error) {
+    console.error("Contact form: failed to send email.", error);
+    return sendError;
+  }
 
   return { ok: true as const, errors: undefined, values: undefined };
 }
@@ -97,7 +131,7 @@ export default function Contact({ actionData }: Route.ComponentProps) {
               <div className='contact-form-col'>
                 <p className='bypass'>
                   Prefer your own mail client? Email me directly at{" "}
-                  <a href='mailto:we2annor@gmail.com'>we2annor@gmail.com</a> and
+                  <a href={`mailto:${contactEmail}`}>{contactEmail}</a> and
                   I&rsquo;ll reply from there.
                 </p>
 
@@ -145,6 +179,12 @@ export default function Contact({ actionData }: Route.ComponentProps) {
                       </div>
                     );
                   })}
+
+                  {errors?.form ? (
+                    <p role='alert' className='field-error'>
+                      {errors.form}
+                    </p>
+                  ) : null}
 
                   <Btn type='submit' disabled={submitting}>
                     {submitting ? "Sending…" : contactForm.submitLabel}
