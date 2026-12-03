@@ -52,7 +52,7 @@ export const contactForm: ContactForm = {
   successMessage: "Thanks, that's come through. I'll get back to you shortly.",
 };
 
-export const contactEmail = "contact@annorlabs.com";
+export const contactEmail = "contact@ernestannor.com";
 
 export const location = { base: "London", note: "Open to hybrid and remote" };
 

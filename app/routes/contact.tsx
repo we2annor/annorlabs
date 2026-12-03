@@ -63,7 +63,7 @@ export async function action({ request }: Route.ActionArgs) {
   const { error } = await new Resend(apiKey).emails.send({
     from:
       process.env.CONTACT_FROM_EMAIL ??
-      "annorlabs.com <website@annorlabs.com>",
+      "Ernest Annor website <website@ernestannor.com>",
     to: process.env.CONTACT_TO_EMAIL ?? contactEmail,
     replyTo: email,
     subject: `New message from ${name}`,
