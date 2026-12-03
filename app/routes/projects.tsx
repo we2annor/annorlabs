@@ -1,7 +1,7 @@
 import { PageHero } from "~/components/PageHero";
 import { ProjectBlock } from "~/components/ProjectBlock";
 import { projects, projectsHero } from "~/content";
-import type { Route } from "../+types/root";
+import type { Route } from "./+types/projects";
 
 export function meta(_: Route.MetaArgs) {
   return [
