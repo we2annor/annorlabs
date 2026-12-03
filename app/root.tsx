@@ -13,6 +13,9 @@ import type { Route } from "./+types/root";
 import { SiteNav } from "./components/SiteNav";
 import "./app.css";
 import { SiteFooter } from "./components/SiteFooter";
+import { ErrorBoundary as SiteErrorBoundary } from "./components/ErrorBoundary";
+
+export const ErrorBoundary = SiteErrorBoundary;
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
