@@ -8,7 +8,7 @@ export function meta(_: Route.MetaArgs) {
   return pageMeta({
     title: "Projects . Ernest Annor",
     description:
-      "Things Ernest Annor has built - BarberFind, a production portfolio, and deliberate learning projects.",
+      "Things Ernest Annor has built - BarberFind, an AFL fixture viewer, this portfolio, and deliberate learning projects.",
     path: "/projects",
   });
 }

@@ -19,13 +19,28 @@ export const projects: Project[] = [
     stack: ["Next.js", "Supabase", "PostGIS", "Prisma", "Mapbox"],
   },
   {
+    name: "AFL Fixture",
+    status: "live",
+    problem:
+      "Browse a full Australian Football League season fixture and narrow it down by round, venue or team.",
+    approach:
+      "A Next.js client that fetches the season once with TanStack Query, flattens the nested phases, rounds and matches response into one list at the data layer, then filters and paginates it client side.",
+    insight:
+      "The live API had real gaps, such as bye rounds against a placeholder team and fixtures with no date or venue. The types treat those fields as optional and the UI falls back to Venue TBC and Date TBC instead of breaking.",
+    stack: ["Next.js", "React", "TypeScript", "TanStack Query", "shadcn/ui", "Vitest"],
+    links: [
+      { label: "Live demo", href: "https://afl-fixture-client.vercel.app" },
+      { label: "Source on GitHub", href: "https://github.com/we2annor/afl-fixture-client" },
+    ],
+  },
+  {
     name: "Portfolio & personal site",
     status: "live",
     approach:
       "A production grade personal site, built properly rather than assembled from a template.",
     insight:
       "I wanted something I fully owned and could keep evolving. It also made a useful testing ground for patterns I wanted to understand deeply rather than just use.",
-    stack: ["React", "React Router", "Node.js", "PostgreSQL"],
+    stack: ["React", "React Router", "TypeScript", "Node.js"],
     links: [
       { label: "Source on GitHub", href: "https://github.com/we2annor/annorlabs" },
     ],
