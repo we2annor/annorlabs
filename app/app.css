@@ -55,8 +55,6 @@
    Written directly (not via a custom property) to prevent formatters
    from collapsing the required space between the tag and value. */
 .page-hero h1,
-.hero h1,
-.proof-item .label,
 .section-btn .heading,
 .role-head .company,
 .project-head h2,
