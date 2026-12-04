@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import {
   Links,
   Meta,
@@ -8,6 +8,7 @@ import {
   useLocation,
 } from "react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { isHydrated, markHydrated } from "./lib/hydration";
 
 import type { Route } from "./+types/root";
 import { SiteNav } from "./components/SiteNav";
@@ -63,16 +64,15 @@ export default function App() {
   // SSR), keeping the same element tree so nothing remounts on hydration.
   // Later navigations cross-fade (no y movement to avoid the opacity gap
   // that mode="wait" + y offset creates).
-  const hydrated = useRef(false);
   useEffect(() => {
-    hydrated.current = true;
+    markHydrated();
   }, []);
 
   return (
     <AnimatePresence>
       <motion.div
         key={location.pathname}
-        initial={hydrated.current ? { opacity: 0 } : false}
+        initial={isHydrated() ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: reduce ? 0 : 0.22, ease: "easeInOut" }}

@@ -5,6 +5,7 @@ import { Btn } from "~/components/Btn";
 import { home } from "~/content";
 import { Section } from "~/components/Section";
 import { motion, useReducedMotion } from "motion/react";
+import { revealFrom } from "~/lib/hydration";
 
 const EASE = [0.2, 0, 0, 1] as const;
 
@@ -27,7 +28,7 @@ export default function Home() {
         <motion.section
           className='hero'
           aria-labelledby='home-headline'
-          initial={{ opacity: 0, y: reduce ? 0 : 22 }}
+          initial={revealFrom(reduce, 22)}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
         >
@@ -41,7 +42,7 @@ export default function Home() {
         </motion.section>
         <motion.p
           className='lead-italic'
-          initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+          initial={revealFrom(reduce, 16)}
           animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: reduce ? 0 : 0.45,

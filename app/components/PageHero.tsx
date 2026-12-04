@@ -1,6 +1,7 @@
 import "./PageHero.css";
 import type { Hero } from "~/content/types";
 import { motion, useReducedMotion } from "motion/react";
+import { revealFrom } from "~/lib/hydration";
 import { Band } from "./Band";
 
 const EASE = [0.2, 0, 0, 1] as const;
@@ -11,7 +12,7 @@ export function PageHero({ hero }: { hero: Hero }) {
     <Band>
       <div className='inner page-hero'>
         <motion.h1
-          initial={{ opacity: 0, y: reduce ? 0 : 22 }}
+          initial={revealFrom(reduce, 22)}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
         >
@@ -20,7 +21,7 @@ export function PageHero({ hero }: { hero: Hero }) {
         {hero.tagline ? (
           <motion.p
             className='tagline'
-            initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+            initial={revealFrom(reduce, 16)}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: reduce ? 0 : 0.45,

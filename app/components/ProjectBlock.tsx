@@ -1,6 +1,7 @@
 import "./ProjectBlock.css";
 import type { Project } from "~/content/types";
 import { motion, useReducedMotion } from "motion/react";
+import { revealFrom } from "~/lib/hydration";
 
 const EASE = [0.2, 0, 0, 1] as const;
 
@@ -21,7 +22,7 @@ export function ProjectBlock({ project }: { project: Project }) {
   return (
     <motion.article
       className='project'
-      initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+      initial={revealFrom(reduce, 20)}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}

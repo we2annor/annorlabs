@@ -1,6 +1,7 @@
 import "./ProofPoints.css";
 import type { ProofPoint } from "~/content/types";
 import { motion, useReducedMotion } from "motion/react";
+import { revealFrom } from "~/lib/hydration";
 
 const EASE = [0.2, 0, 0, 1] as const;
 
@@ -12,7 +13,7 @@ export function ProofPoints({ items }: { items: ProofPoint[] }) {
         <motion.div
           className='proof-item'
           key={i}
-          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+          initial={revealFrom(reduce, 20)}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{
