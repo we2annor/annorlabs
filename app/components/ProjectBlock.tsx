@@ -17,10 +17,9 @@ export function ProjectBlock({ project }: { project: Project }) {
     ["The problem", project.problem],
     ["Approach", project.approach],
     ["Why it matters", project.insight],
-    ["Stack", project.stack?.join(" . ")],
   ];
   return (
-    <motion.div
+    <motion.article
       className='project'
       initial={{ opacity: 0, y: reduce ? 0 : 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -41,6 +40,25 @@ export function ProjectBlock({ project }: { project: Project }) {
             <p className='v'>{value}</p>
           </div>
         ))}
-    </motion.div>
+      {project.stack?.length ? (
+        <ul className='project-stack' aria-label='Stack'>
+          {project.stack.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      ) : null}
+      {project.links?.length ? (
+        <ul className='project-links'>
+          {project.links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} target='_blank' rel='noopener noreferrer'>
+                {link.label}
+                <span aria-hidden='true'> ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </motion.article>
   );
 }

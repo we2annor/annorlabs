@@ -19,7 +19,7 @@ export default function Projects() {
     <>
       <PageHero hero={projectsHero} />
       <div className='band'>
-        <div className='inner'>
+        <div className='inner projects-grid'>
           {projects.map((p) => (
             <ProjectBlock project={p} key={p.name} />
           ))}
