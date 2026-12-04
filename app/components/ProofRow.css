@@ -16,4 +16,5 @@
 .proof-row strong {
   color: var(--ink);
   font-weight: 600;
+  margin-right: 1ch;
 }
