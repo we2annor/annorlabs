@@ -1,5 +1,6 @@
 import "./contact.css";
 import type { Route } from "./+types/contact";
+import { pageMeta } from "~/lib/seo";
 import { useEffect, useRef, useState } from "react";
 import { Form, useNavigation } from "react-router";
 import { Resend } from "resend";
@@ -14,14 +15,12 @@ import {
 import { PageHero } from "~/components/PageHero";
 
 export function meta(_: Route.MetaArgs) {
-  return [
-    { title: contact.title },
-    {
-      name: "description",
-      content:
-        "Get in touch with Ernest Annor — open to senior engineering roles, contract work and interesting conversations.",
-    },
-  ];
+  return pageMeta({
+    title: contact.title,
+    description:
+      "Get in touch with Ernest Annor — open to senior engineering roles, contract work and interesting conversations.",
+    path: "/contact",
+  });
 }
 
 export async function action({ request }: Route.ActionArgs) {

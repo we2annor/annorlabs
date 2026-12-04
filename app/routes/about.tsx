@@ -1,5 +1,6 @@
 import "./about.css";
 import type { Route } from "./+types/about";
+import { pageMeta } from "~/lib/seo";
 import { PageHero } from "~/components/PageHero";
 import { ProofRow } from "~/components/ProofRow";
 import { Btn } from "~/components/Btn";
@@ -10,14 +11,12 @@ import { revealFrom } from "~/lib/hydration";
 const EASE = [0.2, 0, 0, 1] as const;
 
 export function meta(_: Route.MetaArgs) {
-  return [
-    { title: about.title },
-    {
-      name: "description",
-      content:
-        "About Ernest Annor - how I work, AI-assisted engineering, and where I'm heading.",
-    },
-  ];
+  return pageMeta({
+    title: about.title,
+    description:
+      "About Ernest Annor - how I work, AI-assisted engineering, and where I'm heading.",
+    path: "/about",
+  });
 }
 
 export default function About() {

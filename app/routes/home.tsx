@@ -1,5 +1,6 @@
 import "./home.css";
 import type { Route } from "./+types/home";
+import { pageMeta } from "~/lib/seo";
 import { Btn } from "~/components/Btn";
 import { home } from "~/content";
 import { motion, useReducedMotion } from "motion/react";
@@ -8,10 +9,12 @@ import { revealFrom } from "~/lib/hydration";
 const EASE = [0.2, 0, 0, 1] as const;
 
 export function meta(_: Route.MetaArgs) {
-  return [
-    { title: home.title },
-    { name: "description", content: home.description },
-  ];
+  return pageMeta({
+    title: home.title,
+    description:
+      home.description,
+    path: "/",
+  });
 }
 
 export default function Home() {
