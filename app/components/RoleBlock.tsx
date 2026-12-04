@@ -53,36 +53,34 @@ export function RoleBlock({ role }: { role: Role }) {
                   ))}
                 </div>
               ) : null}
+              {role.highlightGroups?.map((g) => (
+                <div className='hl-group' key={g.heading}>
+                  <h3 className='hl-heading'>{g.heading}</h3>
+                  <ul className='hl-list'>
+                    {g.items.map((it, i) => (
+                      <li key={i}>{it}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              {!role.highlightGroups && role.highlights?.length ? (
+                <div className='hl-group'>
+                  <ul className='hl-list'>
+                    {role.highlights.map((it, i) => (
+                      <li key={i}>{it}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {role.stack?.length ? (
+                <ul className='stack' aria-label='Stack'>
+                  {role.stack.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           </div>
-          {/* {role.highlightGroups
-        ? role.highlightGroups.map((g) => (
-            <div className='hl-group' key={g.heading}>
-              <p className='hl-heading'>{g.heading}</p>
-              <ul className='hl-list'>
-                {g.items.map((it, i) => (
-                  <li key={i}>{it}</li>
-                ))}
-              </ul>
-            </div>
-          ))
-        : null} */}
-          {/* {role.highlights && role.highlights.length ? (
-        <div className='hl-group'>
-          <ul className='hl-list'>
-            {role.highlights.map((it, i) => (
-              <li key={i}>{it}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null} */}
-          {/* {role.stack && role.stack.length ? (
-        <div className='stack'>
-          {role.stack.map((s) => (
-            <span key={s}>{s}</span>
-          ))}
-        </div>
-      ) : null} */}
         </motion.div>
       </div>
     </div>
