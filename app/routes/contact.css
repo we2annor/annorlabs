@@ -76,7 +76,7 @@ form.contact input,
 form.contact textarea {
   font-family: var(--body);
   font-size: var(--step-0);
-  color: var(--ink);
+  color: #00000d;
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: 6px;
