@@ -1,25 +1,14 @@
 /* ── Sections ───────────────────────────────────────────── */
-.about-section {
-  padding: var(--space-6) 0;
-  border-top: 1px dashed var(--rule);
+.about-sections {
+  padding-top: var(--section-space);
 }
 
-.about-section:last-child {
-  border-bottom: 1px dashed var(--rule);
-}
-
-.about-heading {
-  font-family: var(--display);
-  font-weight: var(--display-weight);
-  font-size: var(--step-2);
-  letter-spacing: var(--display-tracking);
-  margin: 0 0 var(--space-4);
+.about-section + .about-section {
+  margin-top: var(--section-space);
 }
 
 .about-body p {
-  font-size: var(--step-0);
-  line-height: 1.7;
-  color: var(--ink-muted);
+  color: var(--ink-body);
   max-width: var(--measure);
   margin: 0 0 var(--space-3);
 }
@@ -30,16 +19,16 @@
 
 /* ── CTA ────────────────────────────────────────────────── */
 .cta {
-  padding: var(--space-6) 0;
-  border-top: 1px dashed var(--rule);
+  padding-top: var(--section-space);
 }
 
 .cta p {
   font-family: var(--display);
-  font-weight: var(--display-weight);
+  font-weight: var(--heading-weight);
   font-size: var(--step-2);
-  line-height: 1.2;
-  letter-spacing: var(--display-tracking);
-  max-width: var(--measure);
-  margin: 0 0 var(--space-4);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--heading-tracking);
+  text-wrap: balance;
+  max-width: 28ch;
+  margin: 0 0 var(--space-5);
 }

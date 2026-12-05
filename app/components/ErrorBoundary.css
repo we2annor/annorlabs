@@ -1,5 +1,5 @@
 .error-page {
-  padding: var(--space-7) var(--space-4);
+  padding: var(--space-8) var(--gutter);
   max-width: var(--wrap);
   margin-inline: auto;
 }
@@ -13,7 +13,7 @@
 }
 
 .error-detail {
-  color: var(--ink-muted);
+  color: var(--ink-body);
   max-width: var(--measure);
   margin: 0 0 var(--space-5);
 }

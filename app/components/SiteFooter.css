@@ -1,17 +1,17 @@
 .site-footer {
   width: 100%;
   display: flex;
-  background: #00000d;
+  background: var(--bg);
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-3);
-  padding: var(--space-5);
-  margin-top: var(--space-7);
+  padding: var(--space-5) var(--edge);
+  margin-top: var(--section-space);
   border-top: 1px solid var(--rule);
   font-family: var(--mono);
   font-size: var(--step--1);
-  letter-spacing: 0.05em;
+  letter-spacing: var(--label-tracking);
   color: var(--ink-muted);
 }
 

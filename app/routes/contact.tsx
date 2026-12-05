@@ -104,6 +104,7 @@ export default function Contact({ actionData }: Route.ComponentProps) {
 
       <div className='band'>
         <div className='inner'>
+          <span className='eyebrow'>01 — How I can help</span>
           <div className='contact-grid'>
             {contact.sections.map((s) => (
               <div className='contact-block' key={s.id}>
@@ -115,107 +116,110 @@ export default function Contact({ actionData }: Route.ComponentProps) {
             ))}
           </div>
 
-          {ok ? (
-            <p
-              ref={successRef}
-              role='status'
-              aria-live='polite'
-              tabIndex={-1}
-              className='form-success'
-            >
-              {contactForm.successMessage}
-            </p>
-          ) : (
-            <div className='contact-columns'>
-              <div className='contact-form-col'>
-                <p className='bypass'>
-                  Prefer your own mail client? Email me directly at{" "}
-                  <a href={`mailto:${contactEmail}`}>{contactEmail}</a> and
-                  I&rsquo;ll reply from there.
-                </p>
+          <div className='contact-message'>
+          <span className='eyebrow'>02 — Send a message</span>
+            {ok ? (
+              <p
+                ref={successRef}
+                role='status'
+                aria-live='polite'
+                tabIndex={-1}
+                className='form-success'
+              >
+                {contactForm.successMessage}
+              </p>
+            ) : (
+              <div className='contact-columns'>
+                <div className='contact-form-col'>
+                  <p className='bypass'>
+                    Prefer your own mail client? Email me directly at{" "}
+                    <a href={`mailto:${contactEmail}`}>{contactEmail}</a> and
+                    I&rsquo;ll reply from there.
+                  </p>
 
-                <Form method='post' className='contact' noValidate>
-                  {/* Honeypot: off-screen, hidden from real users and AT. */}
-                  <div
-                    aria-hidden='true'
-                    style={{ position: "absolute", left: "-9999px" }}
-                  >
-                    <label htmlFor='company'>Company</label>
-                    <input
-                      id='company'
-                      name='company'
-                      tabIndex={-1}
-                      autoComplete='off'
-                    />
-                  </div>
+                  <Form method='post' className='contact' noValidate>
+                    {/* Honeypot: off-screen, hidden from real users and AT. */}
+                    <div
+                      aria-hidden='true'
+                      style={{ position: "absolute", left: "-9999px" }}
+                    >
+                      <label htmlFor='company'>Company</label>
+                      <input
+                        id='company'
+                        name='company'
+                        tabIndex={-1}
+                        autoComplete='off'
+                      />
+                    </div>
 
-                  {contactForm.fields.map((f) => {
-                    const rawErr = errors?.[f.name];
-                    const err = edited[f.name] ? undefined : rawErr;
-                    const errId = `${f.name}-error`;
-                    const shared = {
-                      id: f.name,
-                      name: f.name,
-                      required: f.required,
-                      defaultValue:
-                        values?.[f.name as keyof typeof values] ?? "",
-                      "aria-invalid": err ? (true as const) : undefined,
-                      "aria-describedby": err ? errId : undefined,
-                    };
-                    return (
-                      <div className='field-row' key={f.name}>
-                        <label htmlFor={f.name}>{f.label}</label>
-                        {f.type === "textarea" ? (
-                          <textarea rows={f.rows ?? 6} {...shared} />
-                        ) : (
-                          <input type={f.type} {...shared} />
-                        )}
-                        {err ? (
-                          <span id={errId} role='alert' className='field-error'>
-                            {err}
-                          </span>
-                        ) : null}
-                      </div>
-                    );
-                  })}
+                    {contactForm.fields.map((f) => {
+                      const rawErr = errors?.[f.name];
+                      const err = edited[f.name] ? undefined : rawErr;
+                      const errId = `${f.name}-error`;
+                      const shared = {
+                        id: f.name,
+                        name: f.name,
+                        required: f.required,
+                        defaultValue:
+                          values?.[f.name as keyof typeof values] ?? "",
+                        "aria-invalid": err ? (true as const) : undefined,
+                        "aria-describedby": err ? errId : undefined,
+                      };
+                      return (
+                        <div className='field-row' key={f.name}>
+                          <label htmlFor={f.name}>{f.label}</label>
+                          {f.type === "textarea" ? (
+                            <textarea rows={f.rows ?? 6} {...shared} />
+                          ) : (
+                            <input type={f.type} {...shared} />
+                          )}
+                          {err ? (
+                            <span id={errId} role='alert' className='field-error'>
+                              {err}
+                            </span>
+                          ) : null}
+                        </div>
+                      );
+                    })}
 
-                  {errors?.form ? (
-                    <p role='alert' className='field-error'>
-                      {errors.form}
-                    </p>
-                  ) : null}
+                    {errors?.form ? (
+                      <p role='alert' className='field-error'>
+                        {errors.form}
+                      </p>
+                    ) : null}
 
-                  <Btn type='submit' disabled={submitting}>
-                    {submitting ? "Sending…" : contactForm.submitLabel}
-                  </Btn>
-                </Form>
+                    <Btn type='submit' disabled={submitting}>
+                      {submitting ? "Sending…" : contactForm.submitLabel}
+                    </Btn>
+                  </Form>
+                </div>
+
+                <aside className='contact-channels' aria-label='Direct channels'>
+                  <p className='channels-heading'>Or reach me directly</p>
+                  <ul className='channels-list'>
+                    {contactLinks.map((link) => {
+                      const external = link.href.startsWith("http");
+                      return (
+                        <li key={link.label}>
+                          <a
+                            href={link.href}
+                            {...(external
+                              ? { target: "_blank", rel: "noopener noreferrer" }
+                              : {})}
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <p className='channels-location'>
+                    Based in {location.base} &middot; {location.note}
+                  </p>
+                </aside>
               </div>
-
-              <aside className='contact-channels' aria-label='Direct channels'>
-                <p className='channels-heading'>Or reach me directly</p>
-                <ul className='channels-list'>
-                  {contactLinks.map((link) => {
-                    const external = link.href.startsWith("http");
-                    return (
-                      <li key={link.label}>
-                        <a
-                          href={link.href}
-                          {...(external
-                            ? { target: "_blank", rel: "noopener noreferrer" }
-                            : {})}
-                        >
-                          {link.label}
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className='channels-location'>
-                  Based in {location.base} &middot; {location.note}
-                </p>
-              </aside>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </>

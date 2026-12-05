@@ -1,9 +1,8 @@
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-6);
-  margin-top: var(--space-5);
-  margin-bottom: var(--space-7);
+  gap: var(--space-5) var(--space-6);
+  margin-top: var(--space-4);
 }
 
 @media (max-width: 760px) {
@@ -14,22 +13,26 @@
 
 .contact-block h2 {
   font-family: var(--display);
-  font-weight: var(--display-weight);
+  font-weight: var(--heading-weight);
   font-size: var(--step-1);
-  letter-spacing: var(--display-tracking);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--heading-tracking);
   margin: 0 0 var(--space-2);
 }
 
 .contact-block p {
   margin: 0;
-  color: var(--ink-muted);
+  color: var(--ink-body);
+}
+
+.contact-message {
+  margin-top: var(--section-space);
 }
 
 .bypass {
-  font-family: var(--mono);
-  font-size: var(--step--1);
-  color: var(--ink-muted);
-  margin: var(--space-5) 0 var(--space-3);
+  color: var(--ink-body);
+  max-width: 34rem;
+  margin: 0 0 var(--space-5);
 }
 
 .bypass a {
@@ -40,7 +43,6 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-6);
-  margin-top: var(--space-5);
 }
 
 @media (min-width: 720px) {
@@ -68,15 +70,15 @@ form.contact label {
   font-family: var(--mono);
   font-size: var(--step--1);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink);
+  letter-spacing: var(--label-tracking);
+  color: var(--ink-muted);
 }
 
 form.contact input,
 form.contact textarea {
   font-family: var(--body);
   font-size: var(--step-0);
-  color: var(--ink);
+  color: var(--bg);
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: 6px;
@@ -98,14 +100,14 @@ form.contact .btn {
 .field-error {
   font-family: var(--mono);
   font-size: var(--step--1);
-  color: #9a3b2e;
+  color: #ff8a7a;
 }
 
 .form-success {
   font-family: var(--display);
   font-size: var(--step-1);
-  color: #2c5f4a;
-  margin-top: var(--space-5);
+  color: var(--accent);
+  margin-top: var(--space-4);
   outline: none;
   /* focus is programmatic only */
 }
@@ -114,7 +116,7 @@ form.contact .btn {
   font-family: var(--mono);
   font-size: var(--step--1);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--label-tracking);
   color: var(--ink-muted);
   margin: 0 0 var(--space-3);
 }
