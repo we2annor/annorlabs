@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import type { CaseStudy as CaseStudyContent } from "~/content/types";
 import { Btn } from "./Btn";
 import { PageHero } from "./PageHero";
+import { sectionNumber } from "~/lib/sectionNumber";
 
 export function CaseStudy({ study }: { study: CaseStudyContent }) {
   return (
@@ -19,14 +20,19 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
             ))}
           </dl>
 
-          {study.sections.map((s) => (
+          {study.sections.map((s, i) => (
             <section
-              className='case-section'
+              className='case-section split'
               key={s.id}
               aria-labelledby={`case-${s.id}`}
             >
-              <h2 id={`case-${s.id}`}>{s.heading}</h2>
-              <div className='case-body'>
+              <div className='split-head'>
+                <span className='eyebrow'>{sectionNumber(i)}</span>
+                <h2 className='section-heading' id={`case-${s.id}`}>
+                  {s.heading}
+                </h2>
+              </div>
+              <div className='case-body split-body'>
                 {s.body?.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}

@@ -5,7 +5,8 @@
   gap: var(--space-3);
   font-family: var(--mono);
   font-size: var(--step--1);
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   text-decoration: none;
   border: 0;
@@ -22,7 +23,7 @@
 
 /* ── Solid ─────────────────────────────────────────────── */
 .btn--solid {
-  color: var(--paper);
+  color: var(--bg);
   background: var(--accent);
 }
 
@@ -72,9 +73,9 @@
   opacity: 1;
 }
 
-/* Solid variant: ring is paper-coloured (contrast on dark bg) */
+/* Solid variant: ring matches the dark label */
 .btn--solid .btn-ring {
-  color: var(--paper);
+  color: var(--bg);
 }
 
 /* Ghost variant: ring uses accent colour */

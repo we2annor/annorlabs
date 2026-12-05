@@ -17,8 +17,8 @@ export default function Work() {
   return (
     <>
       <PageHero hero={workHero} />
-      {roles.map((role) => (
-        <RoleBlock role={role} key={role.company} />
+      {roles.map((role, i) => (
+        <RoleBlock role={role} index={i} key={role.company} />
       ))}
     </>
   );

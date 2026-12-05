@@ -7,6 +7,7 @@ import { Btn } from "~/components/Btn";
 import { about } from "~/content";
 import { motion, useReducedMotion } from "motion/react";
 import { revealFrom } from "~/lib/hydration";
+import { sectionNumber } from "~/lib/sectionNumber";
 
 const EASE = [0.2, 0, 0, 1] as const;
 
@@ -33,23 +34,29 @@ export default function About() {
       ) : null}
 
       <div className='band'>
-        <div className='inner'>
-          {about.sections.map((s) => (
-            <motion.div
-              className='about-section'
+        <div className='inner about-sections'>
+          {about.sections.map((s, i) => (
+            <motion.section
+              className='about-section split'
               key={s.id}
+              aria-labelledby={`about-${s.id}`}
               initial={revealFrom(reduce, 20)}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
             >
-              <h2 className='about-heading'>{s.heading}</h2>
-              <div className='about-body'>
+              <div className='split-head'>
+                <span className='eyebrow'>{sectionNumber(i)}</span>
+                <h2 className='section-heading' id={`about-${s.id}`}>
+                  {s.heading}
+                </h2>
+              </div>
+              <div className='split-body about-body'>
                 {s.body.map((p, j) => (
                   <p key={j}>{p}</p>
                 ))}
               </div>
-            </motion.div>
+            </motion.section>
           ))}
         </div>
       </div>
