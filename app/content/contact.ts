@@ -52,6 +52,8 @@ export const contactForm: ContactForm = {
   successMessage: "Thanks, that's come through. I'll get back to you shortly.",
 };
 
+export const contactEmail = "contact@ernestannor.com";
+
 export const location = { base: "London", note: "Open to hybrid and remote" };
 
 export const contactLinks = [
@@ -60,6 +62,6 @@ export const contactLinks = [
     href: "https://www.linkedin.com/in/ernest-wiafe-annor-3b76667/",
   },
   { label: "GitHub", href: "https://github.com/we2annor" },
-  { label: "Email", href: "mailto:we2annor@gmail.com" },
+  { label: "Email", href: `mailto:${contactEmail}` },
   // { label: "X", href: "https://x.com/yourhandle" },  // add when you want it
 ];
