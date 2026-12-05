@@ -1,22 +1,22 @@
 import "./about.css";
 import type { Route } from "./+types/about";
+import { pageMeta } from "~/lib/seo";
 import { PageHero } from "~/components/PageHero";
 import { ProofRow } from "~/components/ProofRow";
 import { Btn } from "~/components/Btn";
 import { about } from "~/content";
 import { motion, useReducedMotion } from "motion/react";
+import { revealFrom } from "~/lib/hydration";
 
 const EASE = [0.2, 0, 0, 1] as const;
 
 export function meta(_: Route.MetaArgs) {
-  return [
-    { title: about.title },
-    {
-      name: "description",
-      content:
-        "About Ernest Annor - how I work, AI-assisted engineering, and where I'm heading.",
-    },
-  ];
+  return pageMeta({
+    title: about.title,
+    description:
+      "About Ernest Annor - how I work, AI-assisted engineering, and where I'm heading.",
+    path: "/about",
+  });
 }
 
 export default function About() {
@@ -38,7 +38,7 @@ export default function About() {
             <motion.div
               className='about-section'
               key={s.id}
-              initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+              initial={revealFrom(reduce, 20)}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}

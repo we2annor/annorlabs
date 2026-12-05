@@ -1,6 +1,7 @@
 import "./RoleBlock.css";
 import type { Role } from "~/content";
 import { motion, useReducedMotion } from "motion/react";
+import { revealFrom } from "~/lib/hydration";
 
 const EASE = [0.2, 0, 0, 1] as const;
 
@@ -15,7 +16,7 @@ export function RoleBlock({ role }: { role: Role }) {
       <div className='inner'>
         <motion.div
           className='role'
-          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+          initial={revealFrom(reduce, 20)}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
@@ -53,36 +54,34 @@ export function RoleBlock({ role }: { role: Role }) {
                   ))}
                 </div>
               ) : null}
+              {role.highlightGroups?.map((g) => (
+                <div className='hl-group' key={g.heading}>
+                  <h3 className='hl-heading'>{g.heading}</h3>
+                  <ul className='hl-list'>
+                    {g.items.map((it, i) => (
+                      <li key={i}>{it}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              {!role.highlightGroups && role.highlights?.length ? (
+                <div className='hl-group'>
+                  <ul className='hl-list'>
+                    {role.highlights.map((it, i) => (
+                      <li key={i}>{it}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {role.stack?.length ? (
+                <ul className='stack' aria-label='Stack'>
+                  {role.stack.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           </div>
-          {/* {role.highlightGroups
-        ? role.highlightGroups.map((g) => (
-            <div className='hl-group' key={g.heading}>
-              <p className='hl-heading'>{g.heading}</p>
-              <ul className='hl-list'>
-                {g.items.map((it, i) => (
-                  <li key={i}>{it}</li>
-                ))}
-              </ul>
-            </div>
-          ))
-        : null} */}
-          {/* {role.highlights && role.highlights.length ? (
-        <div className='hl-group'>
-          <ul className='hl-list'>
-            {role.highlights.map((it, i) => (
-              <li key={i}>{it}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null} */}
-          {/* {role.stack && role.stack.length ? (
-        <div className='stack'>
-          {role.stack.map((s) => (
-            <span key={s}>{s}</span>
-          ))}
-        </div>
-      ) : null} */}
         </motion.div>
       </div>
     </div>

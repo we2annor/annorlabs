@@ -18,6 +18,24 @@ export type Hero = {
 
 export type Cta = { text: string; href: string };
 
+export type Portrait = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type HomeContent = {
+  title: string;
+  description: string;
+  name: string;
+  role: string;
+  tagline: string;
+  portrait: Portrait;
+  primaryCta: Cta;
+  secondaryCta: Cta;
+};
+
 export type Page = {
   slug: string;
   title: string;
