@@ -26,6 +26,9 @@ export const projects: Project[] = [
     insight:
       "I wanted something I fully owned and could keep evolving. It also made a useful testing ground for patterns I wanted to understand deeply rather than just use.",
     stack: ["React", "React Router", "Node.js", "PostgreSQL"],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/we2annor/annorlabs" },
+    ],
   },
   {
     name: "Expense splitting app",
