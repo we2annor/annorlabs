@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import {
   Links,
   Meta,
@@ -13,6 +13,9 @@ import type { Route } from "./+types/root";
 import { SiteNav } from "./components/SiteNav";
 import "./app.css";
 import { SiteFooter } from "./components/SiteFooter";
+import { ErrorBoundary as SiteErrorBoundary } from "./components/ErrorBoundary";
+
+export const ErrorBoundary = SiteErrorBoundary;
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -56,31 +59,20 @@ export default function App() {
   const location = useLocation();
   const reduce = useReducedMotion();
 
-  // isClient flips to true after hydration. We use a useState (not ref)
-  // so that the component re-renders and swaps plain div → motion.div
-  // only on the client, after SSR HTML is already painted.
-  const [isClient, setIsClient] = useState(false);
+  // The first page renders at full opacity (it is already painted from
+  // SSR), keeping the same element tree so nothing remounts on hydration.
+  // Later navigations cross-fade (no y movement to avoid the opacity gap
+  // that mode="wait" + y offset creates).
+  const hydrated = useRef(false);
   useEffect(() => {
-    setIsClient(true);
+    hydrated.current = true;
   }, []);
 
-  // On server + first hydration paint: plain div, no animation.
-  // Motion never touches opacity so there's nothing to flash.
-  if (!isClient) {
-    return (
-      <div key={location.pathname}>
-        <Outlet />
-      </div>
-    );
-  }
-
-  // After hydration: cross-fade between pages (no y movement to avoid
-  // the opacity gap that mode="wait" + y offset creates).
   return (
-    <AnimatePresence initial={false}>
+    <AnimatePresence>
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0 }}
+        initial={hydrated.current ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: reduce ? 0 : 0.22, ease: "easeInOut" }}

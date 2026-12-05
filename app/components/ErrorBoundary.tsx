@@ -19,7 +19,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className='error-page'>
+    <div className='error-page'>
       <h1 className='error-code'>{message}</h1>
       <p className='error-detail'>{details}</p>
       {stack && (
@@ -27,6 +27,6 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
           <code>{stack}</code>
         </pre>
       )}
-    </main>
+    </div>
   );
 }
