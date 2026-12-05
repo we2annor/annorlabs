@@ -200,6 +200,11 @@
 
 /* ── Mobile: stack columns vertically ─────────────────── */
 @media (max-width: 640px) {
+  .nav-overlay {
+    /* clear the fixed brand and toggle */
+    padding-top: calc(var(--space-4) * 2 + 20px);
+  }
+
   .nav-columns {
     grid-template-columns: 1fr;
     overflow-y: auto;

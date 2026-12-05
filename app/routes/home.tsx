@@ -54,10 +54,10 @@ export default function Home() {
           things of my own.
         </motion.p>
       </Section>
-      <Section>
+      <Section pad='none'>
         {home.proofPoints ? <ProofPoints items={home.proofPoints} /> : null}
       </Section>
-      <Section>
+      <Section pad='none'>
         {home.sections.map((s) => (
           <div className='home-section' key={s.id}>
             <h2 className='home-section-heading'>{s.heading}</h2>
@@ -68,7 +68,7 @@ export default function Home() {
         ))}
       </Section>
 
-      <Section>
+      <Section pad='none'>
         {home.cta ? (
           <div className='cta'>
             <p>{home.cta.text}</p>

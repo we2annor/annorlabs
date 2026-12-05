@@ -56,10 +56,6 @@
   border-top: 2px dashed var(--rule);
 }
 
-.home-section:last-child {
-  border-bottom: 2px dashed var(--rule);
-}
-
 .home-section-heading {
   font-family: var(--display);
   font-weight: var(--display-weight);
