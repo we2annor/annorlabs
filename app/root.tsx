@@ -18,18 +18,22 @@ import { ErrorBoundary as SiteErrorBoundary } from "./components/ErrorBoundary";
 
 export const ErrorBoundary = SiteErrorBoundary;
 
-export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap",
-  },
+const PRELOAD_FONTS = [
+  "newsreader",
+  "newsreader-italic",
+  "inter",
+  "ibm-plex-mono-400",
+  "ibm-plex-mono-600",
 ];
+
+export const links: Route.LinksFunction = () =>
+  PRELOAD_FONTS.map((name) => ({
+    rel: "preload",
+    href: `/fonts/${name}.woff2`,
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  }));
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -37,6 +41,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet='utf-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
+        <meta name='color-scheme' content='dark' />
         <Meta />
         <Links />
       </head>
