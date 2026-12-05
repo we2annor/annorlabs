@@ -58,7 +58,7 @@
 .home-portrait img {
   width: 100%;
   height: auto;
-  filter: grayscale(1) contrast(1.05) brightness(0.85);
+  filter: brightness(0.9);
 }
 
 /* Fade the photo into the page background */
