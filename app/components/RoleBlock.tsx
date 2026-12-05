@@ -1,4 +1,5 @@
 import "./RoleBlock.css";
+import { Link } from "react-router";
 import type { Role } from "~/content";
 import { motion, useReducedMotion } from "motion/react";
 import { revealFrom } from "~/lib/hydration";
@@ -72,6 +73,12 @@ export function RoleBlock({ role }: { role: Role }) {
                     ))}
                   </ul>
                 </div>
+              ) : null}
+              {role.caseStudy ? (
+                <Link className='case-link' to={role.caseStudy.href}>
+                  {role.caseStudy.title}
+                  <span aria-hidden='true'> →</span>
+                </Link>
               ) : null}
               {role.stack?.length ? (
                 <ul className='stack' aria-label='Stack'>

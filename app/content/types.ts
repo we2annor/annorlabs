@@ -61,6 +61,7 @@ export type Role = {
   brandsCaption?: string;
   highlightGroups?: HighlightGroup[];
   stack?: string[];
+  caseStudy?: { title: string; href: string };
 };
 
 export type ProjectStatus = "live" | "in-progress" | "learning" | "shipped";
@@ -88,4 +89,22 @@ export type ContactForm = {
   submitLabel: string;
   bypassNote: string;
   successMessage: string;
+};
+
+export type CaseStudySection = {
+  id: string;
+  heading: string;
+  body?: string[];
+  steps?: string[];
+  items?: { heading: string; body: string[] }[];
+  list?: string[];
+};
+
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  description: string;
+  hero: Hero;
+  facts: { label: string; value: string }[];
+  sections: CaseStudySection[];
 };

@@ -47,6 +47,10 @@ export const roles: Role[] = [
         ],
       },
     ],
+    caseStudy: {
+      title: "Case study: Quick Subscribe on Amazon Fire",
+      href: "/work/quick-subscribe",
+    },
     stack: [
       "React",
       "TypeScript",
